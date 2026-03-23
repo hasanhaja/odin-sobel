@@ -16,6 +16,7 @@ to_gray_image :: proc(in_path, out_path: string) {
   in_path_cstring := strings.clone_to_cstring(in_path)
   defer delete(in_path_cstring)
 
+  // Documentation of how the image is laid out in memory: https://github.com/nothings/stb/blob/master/stb_image.h
   img_ptr := stb.load(in_path_cstring, &x, &y, &channels, 0)
   defer stb.image_free(img_ptr)
 

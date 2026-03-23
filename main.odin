@@ -28,6 +28,7 @@ to_gray_image :: proc(in_path, out_path: string) {
 
   out_channels: i32 = 1
   out_data := make([]u8, x * y * out_channels)
+  defer delete(out_data)
 
   offset := cast(int) channels
 
